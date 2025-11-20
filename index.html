@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Esposito Christian</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #00264d;
+      text-align: center;
+    }
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    header {
+      background: rgba(0, 123, 255, 0.85);
+      color: white;
+      padding: 20px 30px;
+      box-shadow: 0 2px 8px rgba(0, 123, 255, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 {
+      font-weight: 600;
+      font-size: 1.9em;
+      margin: 0;
+      color: white;
+    }
+    nav {
+      display: flex;
+      gap: 10px;
+    }
+    nav button {
+      background: #007bff;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    nav button:hover {
+      background: #0056b3;
+      box-shadow: 0 0 12px rgba(0,123,255,0.9);
+    }
+    section {
+      display: none;
+      margin: 40px auto;
+      width: 80%;
+      max-width: 900px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0,123,255,0.5);
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    section h2 {
+      color: #007bff;
+      font-weight: 600;
+    }
+    section video {
+      width: 60%;
+      border-radius: 15px;
+      margin-top: 20px;
+      transform: scale(0.8);
+      opacity: 0.7;
+      animation: growVideo 1.5s ease forwards;
+    }
+
+    #videoHome {
+      box-shadow: 0 0 25px rgba(0,123,255,0.6);
+    }
+
+    .central-image {
+      width: 400px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,123,255,0.6);
+      margin: 30px auto;
+      transition: 0.3s;
+      display: block;
+    }
+
+    .central-image:hover {
+      box-shadow: 0 0 35px rgba(0,123,255,0.9);
+      transform: scale(1.05);
+    }
+
+    #sax img, #napoli img {
+      width: 300px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
+    #pallavolo img {
+      width: 220px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
+    @keyframes growVideo {
+      from { transform: scale(0.8); opacity: 0.7; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    img {
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <video autoplay muted loop id="bg-video">
+    <source src="video3.mp4" type="video/mp4">
+  </video>
+
+  <header>
+    <h1><b>Esposito Christian</b></h1>
+    <nav>
+      <button onclick="mostra('home')">🏠 Home</button>
+      <button onclick="mostra('sax')">🎷 Sassofono</button>
+      <button onclick="mostra('napoli')">💙 Napoli</button>
+      <button onclick="mostra('pallavolo')">🏐 Pallavolo</button>
+    </nav>
+  </header>
+  <section id="home" style="display:block;">
+    <img style="width: 60%;" src="scritta.png">
+    <!--<div class="hero-video-container"> 
+      <video autoplay muted loop> 
+        <source src="video3.mp4" type="video/mp4"> 
+      </video> 
+      <div class="hero-text"> Video di presentazione</div>-->
+    <video id="videoHome" controls autoplay muted loop>
+      <source src="EspositoChristian.mp4" type="video/mp4">
+    </video>
+    <img src="scritta christian.png" alt="scritta" class="central-image">
+    <p><em>Ciao! Sono Christian e questo è il mio sito personale.<br>
+    Scopri di più cliccando qui pulsanti in alto!</em></p>
+  </section>
+  <section id="sax">
+    <h2><b>Il Sassofono</b></h2>
+    <img src="sax.png" alt="Sassofono">
+    <p>Il sassofono è uno strumento a fiato inventato nel 1846 da Adolphe Sax.<br>
+    Ho iniziato a suonarlo dalla prima media, ed è sempre stata una mia grande passione. Oggi continuo a coltivarla grazie all’orchestra Sonora Junior Sax, dove sono primo tenore, imparando ogni giorno l’importanza dell’impegno, della precisione e della collaborazione musicale.</p>
+  </section>
+  <section id="napoli">
+    <h2><b>Il Napoli</b></h2>
+    <img src="napoli.png" alt="Napoli">
+    <p>Il Napoli Calcio è più di una squadra: è una passione che mi accompagna da quando ero bambino.<br>
+    Mio padre mi ha trasmesso questo amore per la squadra, e fin da piccolo volevo sempre andare allo stadio. Ogni partita è un mix di emozione, orgoglio e senso di appartenenza che porto dentro di me ancora oggi.</p>
+  </section>
+  <section id="pallavolo">
+    <h2><b>La Pallavolo</b></h2>
+    <img src="pallavolo.jpg" alt="Pallavolo">
+    <p>La pallavolo è lo sport che pratico fin da piccolo e che mi ha insegnato collaborazione, disciplina e rispetto.<br>
+    Ogni allenamento e ogni partita è una sfida che migliora le mie capacità, la concentrazione e il lavoro di squadra, rendendo questo sport una parte importante della mia vita.</p>
+  </section>
+  <script>
+    function mostra(id){
+      document.querySelectorAll('section').forEach(sec => sec.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if(id === 'home'){
+        const video = document.getElementById('videoHome');
+        video.style.animation = 'none';
+        void video.offsetWidth;
+        video.style.animation = 'growVideo 1.5s ease forwards';
+      }
+    }
+  </script>
+</body>
+</html>
